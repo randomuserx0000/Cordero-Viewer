@@ -1,0 +1,21 @@
+[package]
+name = "cordero-orchestrator"
+version.workspace = true
+edition = "2021"
+authors.workspace = true
+
+[lib]
+name = "cordero_orchestrator"
+path = "src/lib.rs"
+
+[[bin]]
+name = "cordero-orchestrator"
+path = "src/main.rs"
+
+[dependencies]
+cordero-shared = { workspace = true, features = ["std"] }
+kvm-ioctls    = "0.20"
+kvm-bindings  = { version = "0.11", features = ["fam-wrappers"] }
+vm-memory     = { version = "0.15", features = ["backend-mmap"] }
+libc          = "0.2"
+thiserror     = "2"

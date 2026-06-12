@@ -1,0 +1,15 @@
+[package]
+name = "cordero-unikernel"
+version.workspace = true
+edition = "2021"
+authors.workspace = true
+
+[dependencies]
+cordero-shared   = { workspace = true, default-features = false }
+cordero-parser   = { workspace = true, default-features = false }
+cordero-renderer = { workspace = true, default-features = false }
+
+# Allocator de heap mínimo para no_std
+linked_list_allocator = { version = "0.10", default-features = false, features = ["use_spin"] }
+
+# Los perfiles están definidos en el workspace Cargo.toml

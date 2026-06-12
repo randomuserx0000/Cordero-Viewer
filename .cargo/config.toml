@@ -1,0 +1,13 @@
+# Configuración del workspace CorderoViewer
+
+# Flags de compilación para el target del unikernel
+[target.x86_64-unknown-none]
+rustflags = [
+    "-C", "relocation-model=static",
+    "-C", "code-model=kernel",
+]
+
+# Alias para compilar el unikernel cómodamente
+[alias]
+build-unikernel = "build -p cordero-unikernel --target x86_64-unknown-none -Z build-std=core,alloc,compiler_builtins -Z build-std-features=compiler-builtins-mem"
+check-unikernel  = "check -p cordero-unikernel --target x86_64-unknown-none -Z build-std=core,alloc"

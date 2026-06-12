@@ -1,0 +1,13 @@
+[package]
+name = "cordero-parser"
+version.workspace = true
+edition = "2021"
+authors.workspace = true
+
+# Cero dependencias externas — todo el código es auditable línea por línea.
+# Compila en std (tests, orchestrator) y no_std (unikernel).
+[features]
+default = ["std"]
+std = []
+
+[dependencies]

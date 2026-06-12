@@ -1,0 +1,12 @@
+[package]
+name = "cordero-shared"
+version.workspace = true
+edition = "2021"
+authors.workspace = true
+
+# Este crate debe compilar tanto en std (host) como en no_std (unikernel)
+[features]
+default = ["std"]
+std = []
+
+[dependencies]

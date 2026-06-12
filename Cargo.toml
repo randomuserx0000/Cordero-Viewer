@@ -1,0 +1,33 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/cordero-shared",
+    "crates/cordero-parser",
+    "crates/cordero-renderer",
+    "crates/cordero-orchestrator",
+    "crates/cordero-unikernel",
+    "crates/cordero-display",
+    "crates/cordero-audit",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["CorderoSecurity"]
+license = "MIT"
+
+# Perfiles del unikernel definidos a nivel workspace (requerido por Cargo)
+[profile.release]
+panic = "abort"
+opt-level = 3
+lto = true
+codegen-units = 1
+
+[profile.dev]
+panic = "abort"
+
+[workspace.dependencies]
+cordero-shared   = { path = "crates/cordero-shared", default-features = false }
+cordero-parser   = { path = "crates/cordero-parser", default-features = false }
+cordero-renderer = { path = "crates/cordero-renderer", default-features = false }
+cordero-audit    = { path = "crates/cordero-audit" }
